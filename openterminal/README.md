@@ -1,4 +1,4 @@
-# Open Terminal
+# 牧云终端 / Muyun Terminal
 
 > A clean, focused SSH client for iPhone and iPad — built fresh on SwiftUI with Apple's official SwiftNIO SSH stack.  
 > 一款专为 iPhone / iPad 打造的纯净 SSH 终端,基于 Apple 官方 SwiftNIO SSH。
@@ -167,8 +167,7 @@ v1.0 起,首次启动不再注入占位服务器(`127.0.0.1` / `47.x.x.x` / `192
 
 | 渠道 | 链接 | 适合 |
 |---|---|---|
-| 🐛 **GitHub Issues** | https://github.com/yinzheng/open-terminal/issues | Bug 报告、功能请求、公开讨论 |
-| ✉️ **邮件** | support@openterminal.app | 私密反馈、商务合作、安全披露 |
+| 🐛 **GitHub Issues** | https://github.com/zhipengge/apps/issues | Bug 报告、功能请求、公开讨论 |
 
 ### 反馈一个 Bug 时,请尽量包含
 
@@ -183,7 +182,7 @@ v1.0 起,首次启动不再注入占位服务器(`127.0.0.1` / `47.x.x.x` / `192
 
 ### 安全披露 / Security disclosure
 
-如果发现安全漏洞(密码泄露、Keychain 读取异常、SSH 协议被中间人攻击等),**请勿公开提 issue**,直接发邮件到 `security@openterminal.app`(或 support 邮箱),我会在 48 小时内回复。
+如果发现安全漏洞(密码泄露、Keychain 读取异常、SSH 协议被中间人攻击等),**请勿公开提 issue**。请通过 GitHub 仓库 owner 主页上的联系方式私下报告,我会在 48 小时内回复。
 
 ### 商业咨询 / Business inquiries
 
@@ -255,7 +254,7 @@ v1.0 起,首次启动不再注入占位服务器(`127.0.0.1` / `47.x.x.x` / `192
 
 ## 📄 License
 
-MIT © 2026 Open Terminal contributors.  
+MIT © 2026 牧云终端 (Muyun Terminal) contributors.  
 SSH 协议实现 © Apple Inc. (Apache 2.0) & Orlandos (MIT)
 
 ---

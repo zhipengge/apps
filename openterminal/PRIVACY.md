@@ -1,6 +1,6 @@
-# Open Terminal — 隐私政策 / Privacy Policy
+# 牧云终端 — 隐私政策 / Privacy Policy
 
-**最后更新 / Last updated: 2026-06-07**
+**最后更新 / Last updated: 2026-11-24**
 
 ---
 
@@ -8,7 +8,7 @@
 
 ### 总览
 
-**Open Terminal 不收集、不上传、不分享你的任何数据。** 所有服务器配置、密码、命令历史、日志、偏好设置全部仅保存在你这台设备本地。本 App 没有后端服务器,没有云同步,不内嵌任何第三方分析、追踪或广告 SDK。
+**牧云终端不收集、不上传、不分享你的任何数据。** 所有服务器配置、密码、命令历史、日志、偏好设置全部仅保存在你这台设备本地。本 App 没有后端服务器,没有云同步,不内嵌任何第三方分析、追踪或广告 SDK。
 
 ### 我们存什么、存在哪
 
@@ -35,7 +35,7 @@
 
 本 App 仅在以下情况发起网络连接,且**完全是你主动触发的**:
 
-1. **SSH 连接** — 你点击服务器卡片连接时,App 通过 SSH 协议(基于 [Citadel](https://github.com/orlandos-nl/citadel) + [SwiftNIO SSH](https://github.com/apple/swift-nio-ssh))直接连到**你**配置的目标主机。连接细节(主机地址、端口、协议数据)仅在你的设备与目标服务器之间传输,Open Terminal 的开发者无法看到。
+1. **SSH 连接** — 你点击服务器卡片连接时,App 通过 SSH 协议(基于 [Citadel](https://github.com/orlandos-nl/citadel) + [SwiftNIO SSH](https://github.com/apple/swift-nio-ssh))直接连到**你**配置的目标主机。连接细节(主机地址、端口、协议数据)仅在你的设备与目标服务器之间传输,牧云终端的开发者无法看到。
 2. **TCP 探测** — 你在服务器列表点 "刷新"、或在编辑页点 "测试 TCP 连接" 时,App 用 `Network.framework` 向目标主机做一次 TCP 三次握手,不发送任何 SSH 凭证。
 
 除上述两种你主动触发的连接外,**App 不与任何其他服务器通信**。
@@ -59,7 +59,7 @@
 
 ### Summary
 
-**Open Terminal collects no data, transmits nothing to remote services, and shares nothing with third parties.** All server profiles, passwords, command history, logs, and preferences are stored exclusively on your own device. There is no backend server, no cloud sync, and no embedded analytics, tracking, or advertising SDK of any kind.
+**Muyun Terminal collects no data, transmits nothing to remote services, and shares nothing with third parties.** All server profiles, passwords, command history, logs, and preferences are stored exclusively on your own device. There is no backend server, no cloud sync, and no embedded analytics, tracking, or advertising SDK of any kind.
 
 ### What we store and where
 
@@ -86,7 +86,7 @@
 
 The app initiates network traffic only in the following cases, **all explicitly triggered by you**:
 
-1. **SSH connection** — When you tap a server to connect, the app dials the host you configured over SSH (powered by [Citadel](https://github.com/orlandos-nl/citadel) on top of [SwiftNIO SSH](https://github.com/apple/swift-nio-ssh)). Connection details (host address, port, SSH protocol bytes) travel directly between your device and your server. The Open Terminal author cannot see any of it.
+1. **SSH connection** — When you tap a server to connect, the app dials the host you configured over SSH (powered by [Citadel](https://github.com/orlandos-nl/citadel) on top of [SwiftNIO SSH](https://github.com/apple/swift-nio-ssh)). Connection details (host address, port, SSH protocol bytes) travel directly between your device and your server. The Muyun Terminal author cannot see any of it.
 2. **TCP probe** — When you tap "Refresh" on the server list or "Test TCP" on the edit screen, the app performs a single TCP handshake via `Network.framework`. No SSH credentials are sent.
 
 Outside of those two user-initiated paths, **the app talks to no other servers**.

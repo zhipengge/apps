@@ -1,1 +1,13 @@
-补充隐私清单声明。
+App 更名为「牧云终端」（英文名 Muyun Terminal），图标下的名字与商店名都已统一。
+
+新增主机密钥校验：首次连接时记录服务器指纹，之后同一台机器的指纹发生变化会拒绝连接并给出提示；可在服务器编辑页查看指纹，确认更换过服务器后再手动清除。
+
+挂起命令改为独立执行通道：每个后台命令都有真实进程号，终止更可靠；退出码与日志保存在本机，回到页面即可看到结果。顺带修复了挂起命令页刷新与删除时偶发的崩溃。
+
+---
+
+The app is now called Muyun Terminal (牧云终端 in Chinese). The name under the icon and the store listing are both updated.
+
+Host key verification is new: the first connection records the server fingerprint, and a later fingerprint change is rejected with an explanation. You can view the stored fingerprint on the server edit page and clear it manually once you know the host was replaced.
+
+Background commands now run through a dedicated channel: each one has a real process ID, so stopping it is reliable, and the exit code and log are kept on your device. This release also fixes occasional crashes when refreshing or deleting entries on the background commands page.

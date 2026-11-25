@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>牧云终端 / Muyun Terminal</title>
+<style>
+  :root { color-scheme: light dark; --fg:#1c1c1e; --dim:#6e6e73; --bg:#fff; --accent:#0071e3; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#f5f5f7; --dim:#98989d; --bg:#1c1c1e; --accent:#5aa9ff; } }
+  body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; max-width: 720px; margin: 0 auto; padding: 40px 24px 80px; color: var(--fg); background: var(--bg); line-height: 1.6; }
+  a { color: var(--accent); }
+  .meta { color: var(--dim); }
+  ul { padding-left: 20px; }
+  li { margin: 6px 0; }
+</style>
+</head>
+<body>
+<h1>牧云终端 / Muyun Terminal</h1>
+<p class="meta">iPhone / iPad 上的 SSH 终端 · iOS 17+</p>
+<p>用原生 SwiftUI 写的 SSH 客户端：真实 PTY 终端，bash、zsh、vim、htop、tail -f 都能正常跑；输入密码即可登录；多服务器卡片管理；8 套主题随切随变。服务器信息和密码只存在本机钥匙串，没有账号、没有云同步、没有统计 SDK。</p>
+<ul>
+  <li>主机密钥首次连接自动记录，指纹变化会拒绝连接，可与 <code>ssh-keygen -lf</code> 直接对照</li>
+  <li>挂起命令在独立通道运行，有真实进程号，可随时终止</li>
+  <li>命令面板、命令历史、1000 行回滚、连接保活</li>
+</ul>
+<p>
+  <a href="privacy.html">隐私政策 / Privacy</a>
+  ·
+  <a href="support.html">帮助与支持 / Support</a>
+</p>
+</body>
+</html>

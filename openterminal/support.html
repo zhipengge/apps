@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Open Terminal · 支持 / Support</title>
+<title>牧云终端 · 支持 / Support</title>
 <style>
   :root {
     color-scheme: light dark;
@@ -56,8 +56,8 @@
   <a href="#en">English</a>
 </div>
 
-<h1>Open Terminal · 支持</h1>
-<p class="meta">Open Terminal — Support · 最后更新 / Last updated: 2026-10-08</p>
+<h1>牧云终端 · 支持</h1>
+<p class="meta">牧云终端 — Support · 最后更新 / Last updated: 2026-11-25</p>
 
 <h2 id="zh">中文</h2>
 
@@ -65,17 +65,17 @@
 
 <h3>上手</h3>
 <ul>
-  <li>点右上角「+」新建服务器，填写主机、端口、用户名和认证方式</li>
+  <li>点右上角「+」新建服务器，填写主机、端口和用户名</li>
   <li>SSH 默认端口是 22；不少云主机改过端口，填之前先确认</li>
-  <li>支持密码与 SSH 密钥两种认证方式</li>
-  <li>连接后可直接使用终端，支持标签页同时连多台服务器</li>
+  <li>使用密码认证</li>
+  <li>连接后可直接使用终端；一次连一台服务器，返回列表即可换另一台</li>
 </ul>
 
 <h3>常见问题</h3>
 
 <div class="faq">
 <strong>连接失败，提示用户名或密码错误</strong>
-<p>先确认用户名与密码能在电脑上用同一台服务器登录成功。如果密码里有特殊字符，检查是否被输入法替换成了中文标点。使用密钥登录时，确认导入的是<strong>私钥</strong>而不是公钥。</p>
+<p>先确认用户名与密码能在电脑上用同一台服务器登录成功。如果密码里有特殊字符，检查是否被输入法替换成了中文标点。</p>
 
 <strong>连接超时</strong>
 <p>常见原因是服务器防火墙没有放行你的当前网络，或者主机地址填错。确认端口是否正确；部分云服务商默认只开放 22 端口给白名单 IP。</p>
@@ -92,17 +92,17 @@
 <strong>我的密码会上传到云端吗</strong>
 <p>不会。密码保存在本机钥匙串，只在你发起连接时用于该次 SSH 握手。我们没有服务器，也不收集任何数据。详见<a href="privacy.html">隐私政策</a>。</p>
 
-<strong>切换主题后旧的输出颜色没变</strong>
-<p>主题只影响之后的输出。已经渲染过的内容保留原配色，清屏或重连后统一。</p>
+<strong>切换主题后旧输出也会变色吗</strong>
+<p>会。已经渲染的内容会按新主题重新上色，向上回看的历史输出同样跟随主题。如果某一行看起来没变，通常是那行本来就带了显式 ANSI 颜色。</p>
 
-<strong>支持密钥登录吗</strong>
-<p>支持。在新建或编辑服务器时选择「密钥」认证方式，导入私钥即可。</p>
+<strong>支持密钥或免密登录吗</strong>
+<p>当前版本仅支持密码登录，密钥登录会在后续版本加入。</p>
 
 <strong>支持端口转发、SOCKS 代理或文件传输（SFTP）吗</strong>
 <p>当前版本聚焦于交互式终端，上述功能尚未提供。</p>
 
 <strong>iPad 上支持外接物理键盘吗</strong>
-<p>支持。蓝牙或妙控键盘连接后可直接输入。常用的组合键（如 Ctrl+C）会正确传递到远端。</p>
+<p>支持。蓝牙或妙控键盘连接后可直接输入文字。Ctrl 这类组合键请用屏幕上的快捷键栏发送。</p>
 
 <strong>启动后看到的示例服务器去哪了</strong>
 <p>示例仅用于演示界面，删除后不会自动恢复。</p>
@@ -120,17 +120,17 @@
 
 <h3>Getting started</h3>
 <ul>
-  <li>Tap + to add a server: host, port, username, and authentication method</li>
+  <li>Tap + to add a server: host, port, and username</li>
   <li>The default SSH port is 22. Many cloud hosts use a different one, so check first</li>
-  <li>Password and SSH key authentication are both supported</li>
-  <li>Tabs let you keep several sessions open at once</li>
+  <li>Password authentication is used</li>
+  <li>One session at a time; go back to the list to switch servers</li>
 </ul>
 
 <h3>FAQ</h3>
 
 <div class="faq">
 <strong>Connection fails with a wrong username or password error</strong>
-<p>First confirm the same credentials work from a computer. If the password contains special characters, check that the keyboard did not substitute full-width punctuation. For key authentication, make sure you imported the <strong>private</strong> key, not the public one.</p>
+<p>First confirm the same credentials work from a computer. If the password contains special characters, check that the keyboard did not substitute full-width punctuation.</p>
 
 <strong>Connection times out</strong>
 <p>Usually the server firewall is not allowing your current network, or the host is wrong. Verify the port. Many cloud providers only allow port 22 from whitelisted IPs by default.</p>
@@ -147,11 +147,11 @@
 <strong>Are my passwords uploaded anywhere</strong>
 <p>No. They are stored in the device keychain and used only for that SSH handshake. We run no servers and collect no data. See the <a href="privacy.html">Privacy Policy</a>.</p>
 
-<strong>Old output keeps its colours after I change the theme</strong>
-<p>The theme applies to new output. Already-rendered content keeps its original colours; clear the screen or reconnect to unify it.</p>
+<strong>Does old output change colour too when I switch themes</strong>
+<p>Yes. Already-rendered content is repainted in the new theme, including output you scroll back to. If a line looks unchanged, it usually carries an explicit ANSI colour of its own.</p>
 
-<strong>Is key authentication supported</strong>
-<p>Yes. Choose the key method when adding or editing a server and import your private key.</p>
+<strong>Does it support SSH keys or passwordless login</strong>
+<p>Password authentication only for now. Key authentication is planned for a later release.</p>
 
 <strong>Port forwarding, SOCKS proxy, or SFTP</strong>
 <p>The current version focuses on interactive terminal sessions. Those features are not available yet.</p>
@@ -169,6 +169,6 @@
 <h3>Reporting a problem</h3>
 <p>File an issue at <a href="https://github.com/zhipengge/apps/issues">GitHub Issues</a> with your iOS version, device model, the server OS version, and what happened. Never paste real passwords or private keys into an issue.</p>
 
-<footer>Open Terminal · iPhone / iPad SSH 终端</footer>
+<footer>牧云终端 · iPhone / iPad SSH 终端</footer>
 </body>
 </html>

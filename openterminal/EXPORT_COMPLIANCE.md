@@ -36,7 +36,7 @@ $ plutil -p .../OpenTerminal.app/Info.plist | grep ITSApp
 
 ---
 
-## 📜 为什么 Open Terminal 可以填 `NO`(豁免)
+## 📜 为什么 牧云终端 可以填 `NO`(豁免)
 
 ### 苹果官方判断流程
 苹果在 [Export compliance overview](https://developer.apple.com/help/app-store-connect/reference/export-compliance-documentation/) 给的判断:
@@ -50,7 +50,7 @@ $ plutil -p .../OpenTerminal.app/Info.plist | grep ITSApp
 >    - (c) **通过苹果系统加密**(CryptoKit / SecureTransport / Common Crypto)与你自己的服务器/云通信
 >    - (d) **使用标准开源加密协议**(HTTPS / TLS / SSH / SSL)进行端到端通信,**且没有自创加密算法**
 
-### Open Terminal 的实际加密用法
+### 牧云终端 的实际加密用法
 
 | 加密类型 | 用途 | 落入哪一类豁免 |
 |---|---|---|
@@ -58,7 +58,7 @@ $ plutil -p .../OpenTerminal.app/Info.plist | grep ITSApp
 | **Keychain 存密码** | iOS 系统级 API | (c) 苹果系统加密 |
 | **TCP 探测** | 不加密的 TCP 握手 | 不算加密 |
 
-**结论**:Open Terminal 使用的所有加密都是 **"标准、公开、开源、用于通信"** 的形态,没有自研算法,没有用作 DRM,没有用作军事/政府特殊用途 → 完全符合 EAR § 740.17(b)(3) 豁免类别 → 可以填 `NO`。
+**结论**:牧云终端 使用的所有加密都是 **"标准、公开、开源、用于通信"** 的形态,没有自研算法,没有用作 DRM,没有用作军事/政府特殊用途 → 完全符合 EAR § 740.17(b)(3) 豁免类别 → 可以填 `NO`。
 
 ### 法律依据(给审核加分)
 - **EAR 5D002**(信息安全软件分类)
@@ -85,7 +85,7 @@ $ plutil -p .../OpenTerminal.app/Info.plist | grep ITSApp
 3. Info.plist 加 `ITSEncryptionExportComplianceCode = <你的 CCATS 编码>`
 4. 流程长(2-4 周)、需法律咨询、对个人开发者过度
 
-**对独立开发者**:99% 选 NO 即可。Open Terminal 已经按这个方案配置好了。
+**对独立开发者**:99% 选 NO 即可。牧云终端 已经按这个方案配置好了。
 
 ---
 
@@ -169,4 +169,4 @@ plutil -p "$PLIST" | grep ITSApp
 
 ---
 
-**Open Terminal 当前状态:✅ 已配置 ITSAppUsesNonExemptEncryption = false (豁免),下次提交自动通过。**
+**牧云终端 当前状态:✅ 已配置 ITSAppUsesNonExemptEncryption = false (豁免),下次提交自动通过。**
