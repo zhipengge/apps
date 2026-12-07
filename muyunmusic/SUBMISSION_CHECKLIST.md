@@ -1,8 +1,26 @@
 # 牧云音乐 上架提交清单
 
-> 版本 1.0（build 1）· 最后更新 2026-11-18
-> 目标：手动 archive → 建 App Record（若未建）→ 上传构建 → 按本清单填 App Store Connect → 单独提审。
+> 版本 1.0（build 1）· 最后更新 2026-12-07
+> 目标：archive → 建 App Record（若未建）→ 上传构建 → 按本清单填 App Store Connect → 单独提审。
 > 文案/截图/隐私页/权限说明已备好；真正的阻塞项见「二」。
+
+## 〇、2026-12-07 本轮进度（上架流程实跑）
+
+- ✅ **Archive 成功**：Release，`1.0(1)`，arm64，`ITSAppUsesNonExemptEncryption=false`，
+  Apple Distribution 签名（Team `7252W54VUU`）。
+  - xcarchive：`.build/archive/MuYunMusic.xcarchive`（源码仓库内，未提交）
+  - IPA：`.build/archive/export/MuYunMusic.ipa`（26 MB，payload 验签通过、`get-task-allow=false`）
+  - 工具链已补：`_tools/archive_for_store.py` 的 `APPS` 与 `fastlane/Fastfile` 的 `UPDATES`
+    都加入 `MuYunMusic`（1.0/1）
+- ⛔ **上传被挡在 App Record**：用同 archive 以 `destination=upload` 导出即报
+  `error: exportArchive Error Downloading App Information`——ASC 里没有
+  `com.gezhipeng0201.MuYunMusic` 这条记录。App Store Connect API **不允许创建 app**，
+  必须在网页手工建（字段见「三 1」）。
+- ⏳ **价格未拍板**：免费（家族媒体播放器 precedent）或 ¥6 一口价（新 app 对照实验），
+  先定再建 Record。
+- ⚠️ **商店截图待重拍**：`screenshots/iphone|ipad` 是 2026-11-18 版；此后曲库段新增
+  「本地歌曲 / 下载」、设置页与歌单页改版。提审前按当前 UI 重拍 6.9" 与 13"。
+
 
 ## 一、已备好的材料
 
@@ -10,9 +28,10 @@
 |---|---|---|
 | 商店文案（推广/描述/副标题/关键词） | `APP_STORE_LISTING.md` §1–§4 | ✅ 可直接复制 |
 | 审核备注（英文/中文） | `APP_STORE_LISTING.md` §9、`review-notes.txt` | ✅ |
-| 4 张 6.9" iPhone 截图 | `screenshots/iphone/` | ✅ 1320×2868，连续全景切片（统一向右倾、同高） |
-| 4 张 13" iPad 截图 | `screenshots/ipad/` | ✅ 2064×2752，连续全景切片（统一向右倾、同高） |
+| 4 张 6.9" iPhone 截图 | `screenshots/iphone/` | ⚠️ 2026-11-18 版，待按当前 UI 重拍（曲库新增 本地歌曲/下载 段） |
+| 4 张 13" iPad 截图 | `screenshots/ipad/` | ⚠️ 同上，待重拍 |
 | 原创演示曲目/歌词 | `screenshots/showcase/` | ✅ 8 首假歌、3 份 LRC、8 张封面 |
+| Archive / IPA | `.build/archive/`（源码仓库，未提交） | ✅ 2026-12-07 已产出：`MuYunMusic.xcarchive` + `MuYunMusic.ipa`（1.0/1，Apple Distribution，26 MB） |
 | 随包曲目/权利 | App 资源 `Resources/BuiltIn/` | ✅ 《冬日之光》（词：Deepseek；曲/演唱：Minimax；WAV + LRC + 封面）；上架前确认词曲/录音发行权 |
 | 隐私政策 | `privacy.html` / `PRIVACY.md` | ✅ 已含相机/本地网络/自填服务器 |
 | 技术支持 | `support.html` | ✅ 已更新 |
@@ -29,19 +48,27 @@
 
 ## 二、真正的阻塞项（按优先级）
 
-1. **App Record**：还没建。上传 archive 前必须先有记录；没有记录，Transporter/Xcode 上传会失败。
+1. **App Record**：还没建（2026-12-07 核对仍为 `✘`）。上传 archive 前必须先有记录；
+   没有记录时 `xcodebuild -exportArchive ... destination=upload` 报
+   `Error Downloading App Information`（本轮已实测复现）。
    - 名称：牧云音乐
    - 主要语言：简体中文
    - Bundle ID：`com.gezhipeng0201.MuYunMusic`
    - SKU：`muyunmusic-20261103`
    - 类别：音乐（次要：工具）
    - 版权：`2026 Zhipeng Ge`
+   - 建法：网页 App Store Connect → 我的 App → +；API 不允许创建 app，`fastlane create_app_records`
+     只能生成上面这份清单
 2. **价格**：未定。建 Record 当天二选一：
    - **免费**：跟牧云电台/电视一致，媒体播放器不坐实「卖内容」；推荐。
    - **¥6 一口价**：2026-10-16 新 app 对照实验；要收就建 Record 当天设，别上线后改。
 3. **真机验收**：后台/锁屏/拔耳机/电话打断/相机扫码/本地网络/自填服务器分享，模拟器不能替代。
+   2026-12-07 已把 1.0(1) Release 装到 iPhone 16 Pro（devicectl Wi-Fi 隧道），手验清单见「四」。
 4. **CarPlay**：1.0 已移除 scene 与 entitlement（`com.apple.developer.carplay-music` 未获批），不再是归档阻塞项；后续版本获批再加回。
-5. **手动 archive**：Release，版本 1.0/build 1（或自增），自动签名，上传到 App Store Connect。
+5. **手动 archive**：✅ 2026-12-07 已完成（Release 1.0/1，自动签名，Apple Distribution）。
+   剩下的上传动作：Record 建好后执行
+   `xcodebuild -exportArchive -archivePath .build/archive/MuYunMusic.xcarchive -exportOptionsPlist <upload.plist> -exportPath .build/archive/upload`
+   或 `python3 _tools/archive_for_store.py MuYunMusic --upload`。
 
 ## 三、Archive 之后按顺序填
 
