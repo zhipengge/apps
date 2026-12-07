@@ -1,25 +1,43 @@
 # 牧云音乐 上架提交清单
 
-> 版本 1.0（build 1）· 最后更新 2026-12-07
-> 目标：archive → 建 App Record（若未建）→ 上传构建 → 按本清单填 App Store Connect → 单独提审。
+> 版本 1.0（build 2）· 最后更新 2026-12-07
+> 目标：archive → 上传构建 → 按本清单填 App Store Connect → 单独提审。
 > 文案/截图/隐私页/权限说明已备好；真正的阻塞项见「二」。
 
-## 〇、2026-12-07 本轮进度（上架流程实跑）
+## 〇、2026-12-07 本轮进度（上架流程实跑完成，只剩 App 隐私与提审）
 
-- ✅ **Archive 成功**：Release，`1.0(1)`，arm64，`ITSAppUsesNonExemptEncryption=false`，
-  Apple Distribution 签名（Team `7252W54VUU`）。
-  - xcarchive：`.build/archive/MuYunMusic.xcarchive`（源码仓库内，未提交）
-  - IPA：`.build/archive/export/MuYunMusic.ipa`（26 MB，payload 验签通过、`get-task-allow=false`）
-  - 工具链已补：`_tools/archive_for_store.py` 的 `APPS` 与 `fastlane/Fastfile` 的 `UPDATES`
-    都加入 `MuYunMusic`（1.0/1）
-- ⛔ **上传被挡在 App Record**：用同 archive 以 `destination=upload` 导出即报
-  `error: exportArchive Error Downloading App Information`——ASC 里没有
-  `com.gezhipeng0201.MuYunMusic` 这条记录。App Store Connect API **不允许创建 app**，
-  必须在网页手工建（字段见「三 1」）。
-- ⏳ **价格未拍板**：免费（家族媒体播放器 precedent）或 ¥6 一口价（新 app 对照实验），
-  先定再建 Record。
-- ⚠️ **商店截图待重拍**：`screenshots/iphone|ipad` 是 2026-11-18 版；此后曲库段新增
-  「本地歌曲 / 下载」、设置页与歌单页改版。提审前按当前 UI 重拍 6.9" 与 13"。
+- ✅ **App Record 已建**（用户网页手工建）：`com.gezhipeng0201.MuYunMusic`，名称牧云音乐，
+  主要语言简体中文，SKU `muyunmusic-20261103`，类别音乐/工具，版权 `2026 Zhipeng Ge`。
+- ✅ **价格已定：免费**。`_tools/asc/pricing.py --apps MuYunMusic --free-only --write`
+  已写入单一免费价（中国区基准，不排期）。
+- ✅ **首次上传被拒并已修复**：ASC 校验报
+  `Missing Info.plist value. A value for the key 'NSExtensionActivationRule' in bundle
+  MuYunMusic.app/PlugIns/MuYunMusicShare.appex is required`。
+  - 修复：`MuYunMusicShare/Info.plist` 补 `NSExtensionActivationRule`（predicate：
+    `public.audio` 任意子类型，或 `public.file-url`），与 `ShareViewController` 实际
+    接受的 provider 类型一致；其它类型不进分享面板。
+  - 构建号 `1 → 2`（避免复用 build 号）；重新 archive/导出后用
+    `xcodebuild -exportArchive ... destination=upload` **上传成功**（`Upload succeeded`）。
+- ✅ **Archive/IPA（build 2）**：`1.0(2)`，arm64，Apple Distribution，`get-task-allow=false`，
+  `ITSAppUsesNonExemptEncryption=false`；IPA 内已核 `NSExtensionActivationRule` 存在。
+- ✅ **版本与构建已挂上**：`fastlane create_versions app:MuYunMusic` 建出 `1.0`；
+  build 2 处理为 `VALID` 后 `fastlane attach_builds app:MuYunMusic` 挂到 1.0（首发无 What's New 栏，已跳过）。
+- ✅ **商店文案/类别/版权/年龄分级/内容版权（REST）**：
+  `python3 _tools/asc/api.py fill --app MuYunMusic --write` 已写 subtitle、privacyPolicyUrl、
+  promotionalText、description、keywords、supportUrl、copyright、主/次类别、
+  年龄分级 **29/29**；内容版权 `DOES_NOT_USE_THIRD_PARTY_CONTENT` 已写。
+- ✅ **商店截图已按当前 UI 重拍并上传**：2026-12-07 重拍 6.9" iPhone 4 张 + 13" iPad 4 张
+  （曲库/播放页/歌词/本地歌曲段），`_tools/asc/shots.py --app MuYunMusic --write` 上传，
+  线上 4+4 张 `UPLOAD_COMPLETE`；`_tools/check_store_shots.py` 标题撞边 0。
+- ⏳ **只剩两步（需网页操作）**：
+  1. **App 隐私问卷**：本机 Safari 自动化 `asc.py privacy` 当前超时（`do JavaScript` 120s
+     无响应），需在网页 App → App 隐私 手动完成：**不收集数据 / 不跟踪**，
+     隐私政策 URL 填 `https://zhipengge.github.io/apps/muyunmusic/privacy.html`。
+  2. **提交审核**：隐私填完后 `fastlane submit_all app:MuYunMusic`（单独提交，不与电台/电视同批）。
+- ⚠️ **商店截图旧版已替换**：`screenshots/iphone|ipad` 的 01–04 均为 2026-12-07 新版，
+  旧版仍在 git 历史与 `screenshots/classic/`。
+- ⚠️ **仍待真机手验**：后台/锁屏/耳机/来电/相机扫码/本地网络/分享（模拟器不能替代），
+  清单见「四」。
 
 
 ## 一、已备好的材料
@@ -48,36 +66,33 @@
 
 ## 二、真正的阻塞项（按优先级）
 
-1. **App Record**：还没建（2026-12-07 核对仍为 `✘`）。上传 archive 前必须先有记录；
-   没有记录时 `xcodebuild -exportArchive ... destination=upload` 报
-   `Error Downloading App Information`（本轮已实测复现）。
-   - 名称：牧云音乐
-   - 主要语言：简体中文
-   - Bundle ID：`com.gezhipeng0201.MuYunMusic`
-   - SKU：`muyunmusic-20261103`
-   - 类别：音乐（次要：工具）
-   - 版权：`2026 Zhipeng Ge`
-   - 建法：网页 App Store Connect → 我的 App → +；API 不允许创建 app，`fastlane create_app_records`
-     只能生成上面这份清单
-2. **价格**：未定。建 Record 当天二选一：
-   - **免费**：跟牧云电台/电视一致，媒体播放器不坐实「卖内容」；推荐。
-   - **¥6 一口价**：2026-10-16 新 app 对照实验；要收就建 Record 当天设，别上线后改。
-3. **真机验收**：后台/锁屏/拔耳机/电话打断/相机扫码/本地网络/自填服务器分享，模拟器不能替代。
-   2026-12-07 已把 1.0(1) Release 装到 iPhone 16 Pro（devicectl Wi-Fi 隧道），手验清单见「四」。
-4. **CarPlay**：1.0 已移除 scene 与 entitlement（`com.apple.developer.carplay-music` 未获批），不再是归档阻塞项；后续版本获批再加回。
-5. **手动 archive**：✅ 2026-12-07 已完成（Release 1.0/1，自动签名，Apple Distribution）。
-   剩下的上传动作：Record 建好后执行
-   `xcodebuild -exportArchive -archivePath .build/archive/MuYunMusic.xcarchive -exportOptionsPlist <upload.plist> -exportPath .build/archive/upload`
-   或 `python3 _tools/archive_for_store.py MuYunMusic --upload`。
+1. **App 隐私问卷（唯一剩下的硬阻塞）**：ASC 网页 → App → App 隐私：
+   - 「是否收集数据」选 **No**；不勾任何 Data Collected、不做 Tracking。
+   - 隐私政策 URL：`https://zhipengge.github.io/apps/muyunmusic/privacy.html`。
+   - 相机/本地网络是系统权限，不是数据收集，不要额外勾。
+   - 本机 `asc.py privacy` 的 Safari 自动化当次超时，改网页手填（答案见「三 5」）。
+2. **提交审核**：隐私完成后 `fastlane submit_all app:MuYunMusic`。
+   **单独提交**，不要和牧云电台/牧云电视同批（4.3 暴露面最小化）。
+3. **真机验收（提审不阻塞，但发布前应做）**：后台/锁屏/拔耳机/电话打断/相机扫码/
+   本地网络/自填服务器分享。2026-12-07 已把 Release 装到 iPhone 16 Pro
+   （devicectl Wi-Fi 隧道），手验清单见「四」。
+4. **CarPlay**：1.0 已移除 scene 与 entitlement（`com.apple.developer.carplay-music` 未获批），
+   不是归档/审核阻塞项；后续版本获批再加回。
+5. **营销 URL**：按计划留空（没有目录页，不提交死链）；`batch.py status` 的
+   「待人定：marketingUrl」只是文档没写死决定，不是缺失。
 
 ## 三、Archive 之后按顺序填
 
 ### 1. 建/确认 App Record
-用上面的名称、主要语言、Bundle ID、SKU、类别、版权。**先 Record，后上传构建**。
+✅ 2026-12-07 已建（名称牧云音乐 / 简体中文 / `com.gezhipeng0201.MuYunMusic` /
+SKU `muyunmusic-20261103` / 音乐+工具 / 版权 `2026 Zhipeng Ge`）。
 
 ### 2. 上传构建
-Xcode Organizer → Archive → Distribute App → App Store Connect → Upload。
-等 ASC「处理完成」；在 TestFlight 里先装一台真机。
+✅ 2026-12-07 已上传 **build 2**（`1.0(2)`），ASC 处理为 `VALID`，已挂到 1.0。
+上传命令（复跑时）：
+`xcodebuild -exportArchive -archivePath .build/archive/MuYunMusic.xcarchive -exportOptionsPlist <upload.plist> -exportPath .build/archive/upload`
+或 `python3 _tools/archive_for_store.py MuYunMusic --upload`。
+TestFlight 装机后可先做一轮真机冒烟。
 
 ### 3. 版本信息
 | 字段 | 值 |
@@ -92,23 +107,25 @@ Xcode Organizer → Archive → Distribute App → App Store Connect → Upload�
 | 版权 | `2026 Zhipeng Ge` |
 
 ### 4. 截图
-- 先传 6.9" iPhone：`screenshots/iphone/01-library.png`、`02-lyrics`、`03-queue`、`04-settings`。
-- 再传 13" iPad：`screenshots/ipad/01-library.png`、`02-lyrics`、`03-settings`。
-- 顺序按 LISTING §7；尺寸分别是 1320×2868 与 2064×2752。
+✅ 2026-12-07 已上传（线上 4+4 张）：
+- 6.9" iPhone：`screenshots/iphone/01.png`（曲库）、`02.png`（播放页）、`03.png`（歌词）、`04.png`（本地歌曲段）。
+- 13" iPad：`screenshots/ipad/01.png`–`04.png`（同四屏）。
+- 尺寸 1320×2868 / 2064×2752；重传可跑 `python3 _tools/asc/shots.py --app MuYunMusic --write`。
 
 ### 5. App 隐私
-路径：App → App 隐私。
+路径：App → App 隐私（本机 Safari 自动化超时，**网页手填**）。
 - Do you or your third-party partners collect data? **No**。
-- 隐私政策 URL 填上面的。
+- 不勾 Tracking、不勾任何 Data Collected。
+- 隐私政策 URL 填 `https://zhipengge.github.io/apps/muyunmusic/privacy.html`。
 - 相机/本地网络是系统权限，不是数据收集；不要额外勾「Data Collected」。
 
 ### 6. 年龄分级
-按 LISTING §12 全 None/No；结果 4+。
-- 无限制网页访问：No。
-- 内购/广告/公开 UGC/社交：No。
+✅ 2026-12-07 已由 REST 写入 **29/29**（全 None/No，含新增的 `datingAndRelationships`、
+`sharedLocation` 两项 False），结果 4+，线上无需再答。
 
 ### 7. 内容版权
-**DOES_NOT_USE_THIRD_PARTY_CONTENT**。App 不含第三方内容；一切来自用户导入/自填地址/自建服务器。
+✅ 已写 **DOES_NOT_USE_THIRD_PARTY_CONTENT**。App 不含第三方内容；一切来自用户导入/
+自填地址/自建服务器。
 
 ### 8. 价格与销售范围
 按第二节拍板。销售范围默认所有国家/地区；如果进入 EU，按账号实际情况填 DSA 交易者状态。
