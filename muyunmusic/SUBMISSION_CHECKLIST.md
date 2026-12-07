@@ -31,9 +31,15 @@
   线上 4+4 张 `UPLOAD_COMPLETE`；`_tools/check_store_shots.py` 标题撞边 0。
 - ⏳ **只剩两步（需网页操作）**：
   1. **App 隐私问卷**：本机 Safari 自动化 `asc.py privacy` 当前超时（`do JavaScript` 120s
-     无响应），需在网页 App → App 隐私 手动完成：**不收集数据 / 不跟踪**，
+     无响应；单独检查 Safari 自身 15s 也不响应，是浏览器卡住，不是脚本问题），
+     需在网页 App → App 隐私 手动完成：**不收集数据 / 不跟踪**，
      隐私政策 URL 填 `https://zhipengge.github.io/apps/muyunmusic/privacy.html`。
   2. **提交审核**：隐私填完后 `fastlane submit_all app:MuYunMusic`（单独提交，不与电台/电视同批）。
+- ⚠️ **提审实测（2026-12-07 23:47）**：`submit_all` 报
+  `appStoreVersions ... is not in valid state. - This resource cannot be reviewed,
+  please check associated errors`——和「App 隐私未填」的已知阻塞一致；
+  **先填隐私再提交**。该次失败时 deliver 自动选中了 build 3（用户侧 23:24 另传的包），
+  已用 `attach_builds` 把**我们验证过的 build 2** 重新挂回 1.0。
 - ⚠️ **商店截图旧版已替换**：`screenshots/iphone|ipad` 的 01–04 均为 2026-12-07 新版，
   旧版仍在 git 历史与 `screenshots/classic/`。
 - ⚠️ **仍待真机手验**：后台/锁屏/耳机/来电/相机扫码/本地网络/分享（模拟器不能替代），
