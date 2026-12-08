@@ -1,6 +1,6 @@
-# 牧云宝宝记 (MuyunBaby) — 隐私政策 / Privacy Policy
+# 牧云宝记 (MuYun BaoJi) — 隐私政策 / Privacy Policy
 
-**最后更新 / Last updated: 2026-08-19**
+**最后更新 / Last updated: 2026-11-24**
 
 ---
 
@@ -8,7 +8,7 @@
 
 ### 总览
 
-**牧云宝宝记不收集、不上传、不把你的记录发到任何服务器。** 宝宝资料、喂养/排便等记录、自定义类型全部只在这台 iPhone 或 iPad 本地保存。本 App 没有后端服务器，没有云同步，不内嵌任何第三方分析、追踪或广告 SDK。你可以在完全断网的环境下使用全部功能。
+**牧云宝记不收集、不上传、不把你的记录发到任何服务器。** 宝宝资料、喂养/排便等记录、自定义类型全部只在这台 iPhone 或 iPad 本地保存。本 App 没有后端服务器，没有云同步，不内嵌任何第三方分析、追踪或广告 SDK。你可以在完全断网的环境下使用全部功能。
 
 你在图表页生成的长图，只通过系统分享面板交给你选择的 App 或位置；本 App 不申请相册权限，也不会在后台上传这张图。
 
@@ -58,7 +58,7 @@
 
 ### Summary
 
-**MuyunBaby does not collect data, upload records, or send logs to any server.** Baby profiles, care logs, and custom types are stored only on this iPhone or iPad. There is no backend, no cloud sync, and no analytics, tracking, or advertising SDK. Everything works fully offline.
+**MuYun BaoJi does not collect data, upload records, or send logs to any server.** Baby profiles, care logs, and custom types are stored only on this iPhone or iPad. There is no backend, no cloud sync, and no analytics, tracking, or advertising SDK. Everything works fully offline.
 
 Long chart images you generate stay on device until you pick a destination in the system share sheet. The app does not request Photos access and does not upload the image in the background.
 
@@ -85,7 +85,7 @@ Long chart images you generate stay on device until you pick a destination in th
 
 ### Network traffic
 
-**The app talks to no servers.** No update checks, no telemetry, no downloads. If you share an image into Messages or Mail, those apps handle delivery; MuyunBaby has no network code.
+**The app talks to no servers.** No update checks, no telemetry, no downloads. If you share an image into Messages or Mail, those apps handle delivery; MuYun BaoJi has no network code.
 
 ### File access
 

@@ -1,4 +1,4 @@
-# 牧云宝宝记 (MuyunBaby) — App Store 发布素材
+# 牧云宝记 (MuYun BaoJi) — App Store 发布素材
 
 > 直接复制粘贴到 **App Store Connect → App 信息 / 版本信息** 对应字段。
 > 中英双语版本独立提交（简体中文 + English (U.S.) 各填一份）。
@@ -8,6 +8,7 @@
 
 | 版本 | 日期 | 内容 |
 |---|---|---|
+| 1.1.0 | 2026-11-24 | 商店名与设备显示名统一为「牧云宝记」，英文名 `MuYun BaoJi`。水印、备份文件名前缀随显示名更新。功能无变化，已记录的数据不受影响。商店名是版本级字段，须随新版本一起提审。 |
 | 1.0.2 | 2026-10-21 | 商店名更正为「牧云宝宝记」。建 App Record 时误填成 `MuyunBabyRecord`，与本文件第 0 节和描述正文都不一致；设备显示名仍是「宝宝记」，未改动。功能无变化。 |
 | 1.0.1 | 2026-10-09 | 修正应用内隐私政策与技术支持页面的链接地址。 |
 | 1.0 | 2026-08-19 | 首发。 |
@@ -21,14 +22,14 @@
 | 字段 | 填什么 | 不要填 |
 |---|---|---|
 | 平台 | **iOS** | macOS |
-| 名称（主语言：简体中文） | **牧云宝宝记** | 宝宝记、Baby Tracker、喂养记录（通称易被占） |
-| 名称（English 本地化，创建后添加） | **MuyunBaby** | BabyRecord、Baby Log |
+| 名称（主语言：简体中文） | **牧云宝记** | 牧云宝宝记、宝宝记、Baby Tracker、喂养记录（通称易被占） |
+| 名称（English 本地化） | **MuYun BaoJi** | 牧云宝宝记、MuyunBaby、BabyRecord、Baby Log |
 | 主要语言 | 简体中文 | — |
 | Bundle ID | `com.gezhipeng0201.BabyRecord` | 任何旧 ID |
 | SKU | `babyrecord-20260818` | 任何曾提交过的 SKU |
 | 用户访问权限 | 完全访问 | — |
 
-设备显示名（`CFBundleDisplayName`）为「宝宝记」，与商店中文名可以不同。
+设备显示名（`CFBundleDisplayName`）为「牧云宝记」，与商店中文名一致。
 
 若创建时报 `attribute already in use`：先换全新 SKU，再换全新 Bundle ID，最后才换店名。备选店名：
 
@@ -48,7 +49,7 @@
 
 1. 打开 [App Store Connect → Apps](https://appstoreconnect.apple.com/apps)
 2. 右上角 **All Statuses**（全部状态）旁边的箭头 → 选 **Removed Apps**（已移除的 App）
-3. 点开「牧云宝宝记」或当时删掉的那条
+3. 点开「牧云宝记」或当时删掉的那条（旧名「牧云宝宝记」或「MuyunBabyRecord」）
 4. 左侧 **App 信息** → 滚到 Additional Information → **Restore App**
 5. 选 Limited Access 或 Full Access → Restore
 6. 回到 Xcode，对**同一份 Archive**再点 Distribute（不必重打，除非恢复失败后改了 Bundle ID）
@@ -90,7 +91,7 @@ Feeding, diapers, sleep, solids, growth. Edit time later. Milk estimates, multi-
 ### 简体中文
 
 ```
-牧云宝宝记是给父母和看护人用的本地育儿手账。喂奶、排便、睡眠、辅食、身高、体重、体温都能记下来，还能按自己的观察习惯增加类型和字段。界面只有三个入口：记录、图表、设置。没有账号，没有云同步，没有广告。断网也能用全部功能。
+牧云宝记是给父母和看护人用的本地育儿手账。喂奶、排便、睡眠、辅食、身高、体重、体温都能记下来，还能按自己的观察习惯增加类型和字段。界面只有三个入口：记录、图表、设置。没有账号，没有云同步，没有广告。断网也能用全部功能。
 
 【半夜也能记，事后也能改】
 - 首页大按钮一键打开喂奶、排便、睡眠、辅食、体重、身高、体温
@@ -119,7 +120,7 @@ Feeding, diapers, sleep, solids, growth. Edit time later. Milk estimates, multi-
 - 整合视图把各类型曲线放进同一份长图，方便一次看完
 - 横轴可选日期、出生月龄（如 10M4）或出生天数
 - 次数、合计、平均、平均间隔、较上次变化；近 7 天、30 天、90 天或全部
-- 一键生成长图分享，默认带「宝宝记」水印，也可关掉后再分享
+- 一键生成长图分享，默认带「牧云宝记」水印，也可关掉后再分享
 - 分享走系统面板，不申请相册权限
 
 【多位宝宝，互不串记】
@@ -138,13 +139,13 @@ Feeding, diapers, sleep, solids, growth. Edit time later. Milk estimates, multi-
 - 两台设备都记过，可用按编号合并
 - 卸载 App 后本机记录一并消失，换机前请先导出
 
-牧云宝宝记不是医疗设备，不提供诊断或用药建议。亲喂估算奶量仅供参考，不能代替称重或医嘱。
+牧云宝记不是医疗设备，不提供诊断或用药建议。亲喂估算奶量仅供参考，不能代替称重或医嘱。
 ```
 
 ### English
 
 ```
-MuyunBaby is an on-device baby care log for parents and caregivers. Record feeding, diapers, sleep, solids, height, weight, and temperature, or add your own types and nested fields. Three tabs: Log, Charts, Settings. No account, no cloud, no ads. Everything works offline.
+MuYun BaoJi is an on-device baby care log for parents and caregivers. Record feeding, diapers, sleep, solids, height, weight, and temperature, or add your own types and nested fields. Three tabs: Log, Charts, Settings. No account, no cloud, no ads. Everything works offline.
 
 [Log quickly, fix the time]
 - Large home buttons for feeding, diapers, sleep, solids, weight, height, and temperature
@@ -192,7 +193,7 @@ Add types with decimal, integer, duration, text, yes/no, enum, or group fields. 
 - Merge by id if two devices both have logs
 - Uninstalling removes local data; export first
 
-MuyunBaby is not a medical device and does not diagnose or advise treatment. Estimated breastfeeding volume is for reference only.
+MuYun BaoJi is not a medical device and does not diagnose or advise treatment. Estimated breastfeeding volume is for reference only.
 ```
 
 ---
@@ -251,8 +252,8 @@ feeding,diaper,weight,sleep,growth,breastfeeding,formula,solids,chart,share,back
 
 | 项 | 值 |
 |---|---|
-| 主要类别 | 健康与健身 |
-| 次要类别 | 生活 |
+| 主要类别 | 健康与健身 HEALTH_AND_FITNESS |
+| 次要类别 | 生活 LIFESTYLE |
 | 内容分级 | 4+，无限制内容 |
 | 年龄 | 不针对 12 岁以下儿童做广告或收集；本 App 无账号无追踪。记录对象是用户自己的孩子，使用者是家长 |
 
